@@ -1,0 +1,32 @@
+# mystery_module
+
+## Açıklama
+
+`mystery_module` küçük ve net bir modüldür.  
+Quadratic (ikinci dereceden) denklem `ax^2 + bx + c = 0` için gerçek kökleri hesaplar.
+
+Bu modülde sadece bir fonksiyon var:
+- `fn_x(a, b, c)`
+
+## API
+
+### `fn_x(a, b, c)`
+
+- `a`, `b`, `c`: float/int (denklem katsayıları)
+- dönüş:
+  - `None` (diskriminant `< 0` ise, reel kök yok)
+  - `(x1, x2)` tuple (reel kökler)
+
+## Örnek kullanımlar
+
+```python
+from mcp_student_sandbox.mystery_module import fn_x
+
+# Tekrarlı kök (d == 0)
+print(fn_x(1, -2, 1))    # (1.0, 1.0)
+
+# İki farklı kök (d > 0)
+print(fn_x(1, -3, 2))    # (2.0, 1.0)
+
+# Reel kök yok (d < 0)
+print(fn_x(1, 0, 1))     # None
